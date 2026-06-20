@@ -1,0 +1,9 @@
+{
+  "name": "意大利行程餐厅与预约小抄",
+  "short_name": "意大利行程",
+  "start_url": "./italy-food-guide.html",
+  "display": "standalone",
+  "background_color": "#fffdf8",
+  "theme_color": "#55715f",
+  "lang": "zh-CN"
+}

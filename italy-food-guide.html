@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#55715f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="意大利行程">
+  <link rel="manifest" href="./manifest.json">
+  <title>意大利行程餐厅与预约建议</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1f2528;
+      --muted: #667178;
+      --line: #dde5e2;
+      --paper: #fffdf8;
+      --soft: #f4f7f2;
+      --mint: #dcece3;
+      --terracotta: #bd6244;
+      --olive: #55715f;
+      --gold: #b58b37;
+      --blue: #4f7185;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 22px 18px 16px;
+      background: linear-gradient(180deg, #f8f3e8 0%, var(--paper) 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 7px;
+      font-size: 12px;
+      color: var(--olive);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .quick {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 12px 12px 4px;
+    }
+
+    .quick a {
+      min-height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--olive);
+    }
+
+    main {
+      padding: 8px 12px 28px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .note {
+      margin: 10px 0 16px;
+      padding: 12px;
+      border: 1px solid var(--mint);
+      border-radius: 8px;
+      background: var(--soft);
+      font-size: 14px;
+      color: #34413b;
+    }
+
+    .day {
+      margin: 14px 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+      box-shadow: 0 1px 8px rgba(31, 37, 40, 0.04);
+    }
+
+    .day-head {
+      padding: 13px 14px 11px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfaf5;
+    }
+
+    .date {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+      font-weight: 800;
+      color: var(--terracotta);
+      font-size: 15px;
+    }
+
+    .city {
+      margin-top: 4px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .route {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .day-body {
+      padding: 12px 14px 14px;
+    }
+
+    .section {
+      margin: 0 0 12px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: var(--olive);
+      font-weight: 800;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--olive);
+      flex: 0 0 auto;
+    }
+
+    .text {
+      margin: 0;
+      font-size: 14px;
+      color: #2f373a;
+    }
+
+    .food {
+      display: grid;
+      gap: 8px;
+    }
+
+    .pick {
+      padding: 10px;
+      border-radius: 8px;
+      background: #f8faf7;
+      border: 1px solid #e4ebe6;
+    }
+
+    .pick strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: #304d3d;
+      font-size: 12px;
+      font-weight: 800;
+      margin: 0 6px 5px 0;
+      white-space: nowrap;
+    }
+
+    .tag.hot { background: #f1d8cc; color: #7a3d2b; }
+    .tag.easy { background: #e8edf0; color: #3f5f70; }
+    .tag.gold { background: #f4e8c9; color: #6d541f; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .btn {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .btn.primary {
+      background: var(--olive);
+      color: white;
+      border-color: var(--olive);
+    }
+
+    .tips {
+      padding: 0 12px 28px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .tips h2 {
+      font-size: 18px;
+      margin: 20px 0 10px;
+    }
+
+    .tips ul {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .tips li {
+      margin: 8px 0;
+      color: #354044;
+      font-size: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .hero {
+        padding-left: calc((100vw - 720px) / 2 + 18px);
+        padding-right: calc((100vw - 720px) / 2 + 18px);
+      }
+
+      h1 { font-size: 34px; }
+      .quick { max-width: 720px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Italy food plan</p>
+    <h1>意大利餐厅与预约小抄</h1>
+    <p>按你的行程整理：米兰、科莫湖、威尼斯、佛罗伦萨、托斯卡纳、比萨、罗马。适合手机路上快速查看。</p>
+  </header>
+
+  <nav class="quick" aria-label="快速跳转">
+    <a href="#milan">米兰</a>
+    <a href="#venice">威尼斯</a>
+    <a href="#florence">佛罗伦萨</a>
+    <a href="#pisa">比萨</a>
+    <a href="#rome">罗马</a>
+    <a href="#tips">提醒</a>
+  </nav>
+
+  <main>
+    <div class="note">
+      日期按行程逻辑校正：6.3 视为 6.30，最后一行 7.1 视为 7.10。旺季晚餐优先订 20:00-20:30；午餐保持灵活。
+    </div>
+
+    <article class="day" id="milan">
+      <div class="day-head">
+        <div class="date"><span>6/30 周二</span><span>抵达日</span></div>
+        <div class="city">米兰</div>
+        <div class="route">重庆抵达米兰马尔彭萨；住 C-hotels Concorde，Turro 站附近</div>
+      </div>
+      <div class="day-body">
+        <section class="section">
+          <div class="label"><span class="dot"></span>当天节奏</div>
+          <p class="text">先去酒店放行李，再去大教堂、拱廊、斯福尔扎古堡。第一天别排太满，留体力倒时差。</p>
+        </section>
+        <section class="section food">
+          <div class="label"><span class="dot"></span>餐厅</div>
+          <div class="pick">
+            <span class="tag hot">建议预约</span><span class="tag gold">晚餐</span>
+            <strong>Paper Moon Giardino</strong>
+            <p class="text">适合第一晚，位置和大教堂区域动线顺。建议订 20:00 左右。</p>
+            <div class="actions">
+              <a class="btn primary" href="https://www.papermoonrestaurants.com/paper-moon-giardino.html">官网预约</a>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Paper%20Moon%20Giardino%20Milano">地图</a>
+            </div>
+          </div>
+          <div class="pick">
+            <span class="tag easy">升级备选</span>
+            <strong>Cracco</strong>
+            <p class="text">在拱廊附近，仪式感更强，预算也更高。餐厅可订，咖啡厅通常随到随吃。</p>
+            <div class="actions">
+              <a class="btn" href="https://www.ristorantecracco.it/">官网</a>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Cracco%20Milano">地图</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-head">
+        <div class="date"><span>7/1 周三</span><span>湖区一日</span></div>
+        <div class="city">瓦伦纳 / 贝拉焦 / 科莫</div>
+        <div class="route">9:20 米兰到瓦伦纳；19:36 科莫回米兰</div>
+      </div>
+      <div class="day-body">
+        <section class="section">
+          <div class="label"><span class="dot"></span>当天节奏</div>
+          <p class="text">下火车直奔码头买去贝拉焦的船票。晚餐不要安排太晚，19:36 要从科莫回米兰。</p>
+        </section>
+        <section class="section food">
+          <div class="label"><span class="dot"></span>餐厅</div>
+          <div class="pick">
+            <span class="tag hot">午餐抢湖景</span>
+            <strong>Bar Il Molo, Varenna</strong>
+            <p class="text">保留你表里的选择。湖边位置漂亮，建议提前联系或早点到。</p>
+            <div class="actions">
+              <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=Bar%20Il%20Molo%20Varenna">地图</a>
+            </div>
+          </div>
+          <div class="pick">
+            <span class="tag easy">晚餐随缘</span>
+            <strong>Ristorante Pizzeria Funicolare, Como</strong>
+            <p class="text">如果行程很顺，可以早晚餐；如果船班或游览拖延，建议在科莫简单吃再回米兰。</p>
+            <div class="actions">
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Ristorante%20Pizzeria%20Funicolare%20Como">地图</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <article class="day" id="venice">
+      <div class="day-head">
+        <div class="date"><span>7/2 周四</span><span>水城第一天</span></div>
+        <div class="city">威尼斯</div>
+        <div class="route">8:45 米兰到威尼斯；住 Best Western Hotel Tritone</div>
+      </div>
+      <div class="day-body">
+        <section class="section">
+          <div class="label"><span class="dot"></span>当天节奏</div>
+          <p class="text">先 check-in，再去圣马可广场、叹息桥、沉船书店、里亚托桥。傍晚和晚上比白天更舒服。</p>
+        </section>
+        <section class="section food">
+          <div class="label"><span class="dot"></span>餐厅</div>
+          <div class="pick">
+            <span class="tag hot">更推荐</span>
+            <strong>Antiche Carampane / Alle Testiere</strong>
+            <p class="text">如果想吃真正威尼斯特色，优先订海鲜小馆；热门且座位少，越早订越好。</p>
+            <div class="actions">
+              <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=Antiche%20Carampane%20Venezia">Carampane 地图</a>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Osteria%20alle%20Testiere%20Venezia">Testiere 地图</a>
+            </div>
+          </div>
+          <div class="pick">
+            <span class="tag easy">原计划备选</span>
+            <strong>Da Michele</strong>
+            <p class="text">更像披萨打卡，不算最有威尼斯感。订不到海鲜餐厅时可以保留。</p>
+            <div class="actions">
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Da%20Michele%20Venezia">地图</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-head">
+        <div class="date"><span>7/3 周五</span><span>离岛 + 转场</span></div>
+        <div class="city">威尼斯到佛罗伦萨</div>
+        <div class="route">穆拉诺、布拉诺；18:35 火车去佛罗伦萨</div>
+      </div>
+      <div class="day-body">
+        <section class="section">
+          <div class="label"><span class="dot"></span>当天节奏</div>
+          <p class="text">早上寄存行李。布拉诺比想象远，下午要留足回主岛和取行李时间。</p>
+        </section>
+        <section class="section food">
+          <div class="label"><span class="dot"></span>餐厅</div>
+          <div class="pick">
+            <span class="tag easy">午餐灵活</span>
+            <strong>离岛简单吃</strong>
+            <p class="text">这天重点是交通时间。午餐不要订死，选靠近码头、评价稳定的小店即可。</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <article class="day" id="florence">
+      <div class="day-head">
+        <div class="date"><span>7/4 周六</span><span>佛罗伦萨主日</span></div>
+        <div class="city">佛罗伦萨</div>
+        <div class="route">中央市场、圣母百花大教堂、乔托钟楼、Gucci 博物馆、老桥、米开朗基罗广场</div>
+      </div>
+      <div class="day-body">
+        <section class="section">
+          <div class="label"><span class="dot"></span>当天节奏</div>
+          <p class="text">周六人多，白天按景点预约走；傍晚去米开朗基罗广场看日落，晚餐时间别订太早。</p>
+        </section>
+        <section class="section food">
+          <div class="label"><span class="dot"></span>餐厅</div>
+          <div class="pick">
+            <span class="tag hot">必须预约</span><span class="tag gold">晚餐</span>
+            <strong>Trattoria Zà Zà</strong>
+            <p class="text">位置方便、适合第一顿佛罗伦萨正餐。建议订 20:00-20:30。</p>
+            <div class="actions">
+              <a class="btn primary" href="https://www.trattoriazaza.it/">官网预约</a>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Trattoria%20Za%20Za%20Firenze">地图</a>
+            </div>
+          </div>
+          <div class="pick">
+            <span class="tag easy">咖啡甜点</span>
+            <strong>Rivoire</strong>
+            <p class="text">适合坐一下喝咖啡或吃甜点，不建议当作正式正餐。</p>
+            <div class="actions">
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rivoire%20Firenze">地图</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-head">
+        <div class="date"><span>7/5 周日</span><span>托斯卡纳</span></div>
+        <div class="city">蒙塔奇诺 / 皮恩扎 / 塔洛萨</div>
+        <div class="route">7:05 到集合点；回程时间待确认</div>
+      </div>
+      <div class="day-body">
+        <section class="section">
+          <div class="label"><span class="dot"></span>当天节奏</div>
+          <p class="text">把这天当作慢慢看风景、喝酒、吃当地菜的一天。别再安排正式晚餐压力。</p>
+        </section>
+        <section class="section food">
+          <div class="label"><span class="dot"></span>餐厅</div>
+          <div class="pick">
+            <span class="tag easy">快速补给</span>
+            <strong>All’Antico Vinaio</strong>
+            <p class="text">特色三明治，适合行程间隙，不需要当作正式预约餐。</p>
+            <div class="actions">
+              <a class="btn" href="https://www.allanticovinaio.com/">官网</a>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&query=All%27Antico%20Vinaio%20Firenze">地图</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <article class="day" id="pisa">
+      <div class="day-head">
+        <div class="date"><span>7/6 周一</span><span>比萨往返</span></div>
+        <div class="city">比萨 / 佛罗伦萨</div>
+        <div class="route">9:28 佛罗伦萨到比萨；17:09 比萨回佛罗伦萨</div>
+      </div>
+      <div class="day-body">
+        <section class="section">
+          <div class="label"><span class="dot"></span>当天节奏</div>
+          <p class="text">斜塔、大教堂、奇迹广场都在一起。登塔如想去，提前订具体时间。</p>
+        </section>
+        <section class="section food">
+          <div class="label"><span class="dot"></span>餐厅</div>
+          <div class="pick">
+            <span class="tag hot">建议预约</span><span class="tag gold">牛排晚餐</span>
+            <strong>Le Fonticine</strong>
+            <p class="text">保留你表里的牛排安排。若 7/4 已吃 Zà Zà 牛排，这天可换成更轻松的托斯卡纳菜。</p>
+            <div class="actions">
+              <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=Le%20Fonticine%20Firenze">地图</a>
+            </div>
+          </div>
+          <div class="pick">
+            <span class="tag easy">比萨午餐</span>
+            <strong>Il Toscano</strong>
+            <p class="text">你表里的 “II TPSCANO” 大概率是 Il Toscano。靠近奇迹广场，适合午餐。</p>
+            <div class="actions">
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Il%20Toscano%20Pisa">地图</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <article class="day" id="rome">
+      <div class="day-head">
+        <div class="date"><span>7/7 周二</span><span>罗马第一天</span></div>
+        <div class="city">罗马</div>
+        <div class="route">9:14 佛罗伦萨到罗马；斗兽场、古罗马广场、威尼斯广场、喷泉</div>
+      </div>
+      <div class="day-body">
+        <section class="section">
+          <div class="label"><span class="dot"></span>当天节奏</div>
+          <p class="text">中午抵达后先酒店 check-in。斗兽场区域很晒，水和防晒一定带够。</p>
+        </section>
+        <section class="section food">
+          <div class="label"><span class="dot"></span>餐厅</div>
+          <div class="pick">
+            <span class="tag hot">必须预约</span><span class="tag gold">晚餐</span>
+            <strong>Cipasso</strong>
+            <p class="text">保留你表里的选择，适合第一晚吃一顿舒服的罗马菜。建议订 20:00-20:30。</p>
+            <div class="actions">
+              <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=Cipasso%20Roma">地图</a>
+            </div>
+          </div>
+          <div class="pick">
+            <span class="tag hot">热门备选</span>
+            <strong>Roscioli</strong>
+            <p class="text">非常热门，订得到就很值得；订不到也别硬等，罗马好吃的小店很多。</p>
+            <div class="actions">
+              <a class="btn" href="https://www.roscioli.com/">官网</a>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Roscioli%20Roma">地图</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-head">
+        <div class="date"><span>7/8 周三</span><span>罗马第二天</span></div>
+        <div class="city">罗马</div>
+        <div class="route">圣天使桥、纳沃纳广场、孔多蒂街、西班牙广场</div>
+      </div>
+      <div class="day-body">
+        <section class="section">
+          <div class="label"><span class="dot"></span>当天节奏</div>
+          <p class="text">这天适合慢逛和购物。纳沃纳广场到万神殿一带晚餐选择很多。</p>
+        </section>
+        <section class="section food">
+          <div class="label"><span class="dot"></span>餐厅</div>
+          <div class="pick">
+            <span class="tag hot">优先订</span><span class="tag gold">罗马正餐</span>
+            <strong>Armando al Pantheon</strong>
+            <p class="text">比博物馆餐厅更适合当作最后一顿罗马正餐。只接受线上预约，越早越好。</p>
+            <div class="actions">
+              <a class="btn primary" href="https://armandoalpantheon.it/">官网预约</a>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Armando%20al%20Pantheon%20Roma">地图</a>
+            </div>
+          </div>
+          <div class="pick">
+            <span class="tag easy">场景备选</span>
+            <strong>Canova Tadolini</strong>
+            <p class="text">艺术氛围强，适合下午茶或轻晚餐。如果想拍照和体验空间，可以保留。</p>
+            <div class="actions">
+              <a class="btn" href="https://www.canovatadolini.com/">官网</a>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Canova%20Tadolini%20Roma">地图</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="day-head">
+        <div class="date"><span>7/9 周四</span><span>返程</span></div>
+        <div class="city">罗马到深圳</div>
+        <div class="route">罗马火车站到机场；11:15 菲乌米奇诺起飞</div>
+      </div>
+      <div class="day-body">
+        <section class="section">
+          <div class="label"><span class="dot"></span>当天节奏</div>
+          <p class="text">国际航班建议至少提前 3 小时到机场。早餐简单解决，不要安排绕路餐厅。</p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <section class="tips" id="tips">
+    <h2>第一次去意大利的随身提醒</h2>
+    <ul>
+      <li>每天只保一个正式餐厅预约，其他时间留给交通、排队和临时发现。</li>
+      <li>火车站、地铁、热门广场看好手机和包；护照建议放酒店或贴身。</li>
+      <li>威尼斯去离岛那天别低估水上交通时间，回主岛取行李要留足余量。</li>
+      <li>6月底到7月会热，中午安排咖啡、室内或回酒店休息，比硬撑更舒服。</li>
+      <li>舒服鞋优先级高于漂亮鞋；佛罗伦萨和罗马一天两万步很常见。</li>
+      <li>出门前离线保存酒店、车站、当天餐厅和两个备选咖啡馆。</li>
+    </ul>
+  </section>
+</body>
+</html>
